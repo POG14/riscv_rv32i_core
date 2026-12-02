@@ -22,7 +22,7 @@ begin
         alu_result_o <= a + b    when "000",
                         a - b    when "001",
                         a and b  when "010",
-                    a or b   when "011",
-                a xor b  when "100",
-                (others => '0') when others;
+                        a or b   when "011",
+                        a xor b  when "100",
+                        (others => '0') when others;
 end architecture rtl;
