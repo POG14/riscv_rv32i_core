@@ -88,4 +88,4 @@ begin
     report "Todos los test del Generador de Inmediatos han pasado correctamente";
     wait;
   end process;  
-end;                                
+end; 
