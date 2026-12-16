@@ -16,7 +16,7 @@ architecture rtl of alu is
 begin
     --Define of zero_o
     alu_result_o <= s_alu_result;
-    zero_o <= '1' when (s_alu_result = (others => '0')) else '0';
+    zero_o <= '1' when (s_alu_result = x"00000000") else '0';
     
     --Mux (alu)
     p_alu: process (a_i, b_i, alu_op_i)
@@ -33,7 +33,7 @@ begin
                                 s_alu_result <= (others => '0');
                             end if;
             when "110" => if unsigned(a_i) < unsigned(b_i) then --SLTU
-                                s_alu_result <= x"FFFFFFFF";
+                                s_alu_result <= x"00000001";
                             else 
                                 s_alu_result <= (others => '0');
                             end if;
