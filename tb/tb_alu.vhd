@@ -82,7 +82,30 @@ begin
     assert unsigned(alu_result_o) = 0
         report "FAILED-7: The result should be 0 in hexadecimal"
         severity error;
-    -------------Zero Cases----------
+    
+    -------------Zero Case-----------
+    --Case 1 of Alu_result-> "000" (add)
+    a_i <= x"00000010"; --16
+    b_i <= x"00000010"; --16
+    alu_op_i <= "000";
+    wait for 10 ns;
+    assert alu_result_o = x"00000020" --32
+        report "FAILED-8: The result should be 32 in hexadecimal"
+        severity error;
+    --Case 2 of Alu_result-> "001" (subtract)
+    wait for 10 ns;
+    alu_op_i <= "001";
+    wait for 10 ns;
+    assert alu_result_o = x"00000000" and zero_o = '1'
+        report "FAILED-9: The result should be 0 in hexadecimal and zero signal activated"
+        severity error;
+    --Case 1
+    wait for 10 ns;
+    alu_op_i <= "000";
+    wait for 10 ns;
+    assert alu_result_o = x"00000020" and zero_o = '0'
+        report "FAILED-10: The result should be 32 in hexadecimal and zero signal desactivated"
+        severity error;
     ---------------------------------
 
     --Completed final
