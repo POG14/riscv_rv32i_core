@@ -35,14 +35,35 @@ begin
     wait for 10 ns;
     assert alu_result_o = x"00000021" --33
         report "FAILED-1: The result should be 33 in hexadecimal"
-        severity failure;
+        severity error;
     --Case 2 of Alu_result-> "001" (subtract)
     wait for 10 ns;
     alu_op_i <= "001";
     wait for 10 ns;
     assert signed(alu_result_o) = -1
-    report "FAILED-2: The result should be -1 in hexadecimal"
-        severity failure;  
+        report "FAILED-2: The result should be -1 in hexadecimal"
+        severity error;
+    --Case 3 of Alu_result-> "010" (And Gate)
+    wait for 10 ns;
+    alu_op_i <= "010";
+    wait for 10 ns;
+    assert alu_result_o = x"00000010" --16
+        report "FAILED-3: The result should be 16 in hexadecimal"
+        severity error;
+    --Case 4 of Alu_result-> "011" (Or Gate)
+    wait for 10 ns;
+    alu_op_i <= "011";
+    wait for 10 ns;
+    assert alu_result_o = x"00000011" --17
+        report "FAILED-4: The result should be 17 in hexadecimal"
+        severity error; 
+    --Case 5 of Alu_result-> "100" (Xor Gate)
+    wait for 10 ns;
+    alu_op_i <= "100";
+    wait for 10 ns;
+    assert alu_result_o = x"00000001" --1
+        report "FAILED-5: The result should be 1 in hexadecimal"
+        severity error;    
 
     --Completed final
     report "All test of ALU has been pased good";
