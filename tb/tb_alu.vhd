@@ -63,7 +63,25 @@ begin
     wait for 10 ns;
     assert alu_result_o = x"00000001" --1
         report "FAILED-5: The result should be 1 in hexadecimal"
-        severity error;    
+        severity error;
+    
+    
+    --Case 6 of Alu_result-> "101" (SLT)
+    wait for 10 ns;
+    alu_op_i <= "101";
+    wait for 10 ns;
+    assert signed(alu_result_o) = 1 
+        report "FAILED-6: The result should be 1 in hexadecimal"
+        severity error;
+    --Case 7 of Alu_result-> "110" (SLTU)
+    wait for 10 ns;
+    alu_op_i <= "110";
+    wait for 10 ns;
+    assert unsigned(alu_result_o) = 0
+        report "FAILED-7: The result should be 0 in hexadecimal"
+        severity error;
+    -------------Zero Cases----------
+    ---------------------------------
 
     --Completed final
     report "All test of ALU has been pased good";
