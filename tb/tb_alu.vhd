@@ -67,6 +67,8 @@ begin
     
     
     --Case 6 of Alu_result-> "101" (SLT)
+    a_i <= x"FFFFFFFF"; --caso trampa: -1 en signed
+    b_i <= x"00000001";
     wait for 10 ns;
     alu_op_i <= "101";
     wait for 10 ns;
